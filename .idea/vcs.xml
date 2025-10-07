@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
-<<<<<<< HEAD
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
-=======
->>>>>>> f924804388a101b57fe95ee119cba2349889af0e
-    <mapping directory="$PROJECT_DIR$/ZooManagment" vcs="Git" />
   </component>
 </project>
