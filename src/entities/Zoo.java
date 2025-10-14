@@ -7,6 +7,9 @@ public class Zoo {
     private int nbrAnimals;
     private final int nbrCages = 25;
 
+    private Aquatic[] aquaticAnimals = new Aquatic[10];
+    private int nbrAquaticAnimals = 0;
+
     public Zoo() {
         animals = new Animal[nbrCages];
         nbrAnimals = 0;
@@ -68,9 +71,46 @@ public class Zoo {
         return (z1.nbrAnimals >= z2.nbrAnimals) ? z1 : z2;
     }
 
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (nbrAquaticAnimals < aquaticAnimals.length) {
+            aquaticAnimals[nbrAquaticAnimals++] = aquatic;
+        } else {
+            System.out.println("No more space for aquatic animals!");
+        }
+    }
+
+    public void displayAquaticSwim() {
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            aquaticAnimals[i].swim();
+        }
+    }
+
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth = 0;
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                float depth = ((Penguin) aquaticAnimals[i]).getSwimmingDepth();
+                if (depth > maxDepth) maxDepth = depth;
+            }
+        }
+        return maxDepth;
+    }
+
+    public void displayNumberOfAquaticsByType() {
+        int countDolphins = 0;
+        int countPenguins = 0;
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) countDolphins++;
+            else if (aquaticAnimals[i] instanceof Penguin) countPenguins++;
+        }
+        System.out.println("Number of Dolphins: " + countDolphins);
+        System.out.println("Number of Penguins: " + countPenguins);
+    }
+
     @Override
     public String toString() {
         return "Zoo [name=" + name + ", city=" + city + ", nbrCages=" + nbrCages + ", nbrAnimals=" + nbrAnimals + "]";
     }
 }
+
 

@@ -16,19 +16,21 @@ public class ZooManagment {
         myZoo.addAnimal(elephant);
         myZoo.displayAnimals();
 
-        Aquatic aquatic = new Aquatic("Fish", "Nemo", 2, false, "Ocean");
+        Aquatic aquatic = new Dolphin("Fish", "Nemo", 2, false, "Ocean", 12.5f);
         Dolphin dolphin = new Dolphin("Dolphin", "Flipper", 4, true, "Sea", 25.5f);
         Penguin penguin = new Penguin("Penguin", "Pingu", 3, false, "Arctic", 15.2f);
 
-        System.out.println(aquatic);
-        System.out.println(dolphin);
-        System.out.println(penguin);
+        myZoo.addAquaticAnimal((Aquatic) aquatic);
+        myZoo.addAquaticAnimal(dolphin);
+        myZoo.addAquaticAnimal(penguin);
 
-        aquatic.swim();
-        dolphin.swim();
-        penguin.swim();
+        myZoo.displayAquaticSwim();
+        myZoo.displayNumberOfAquaticsByType();
+
+        System.out.println("Max Penguin Swimming Depth: " + myZoo.maxPenguinSwimmingDepth());
     }
 }
+
 
 
 
