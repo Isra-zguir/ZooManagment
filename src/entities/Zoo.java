@@ -5,7 +5,7 @@ public class Zoo {
     private String name;
     private String city;
     private int nbrAnimals;
-    private final int nbrCages = 25;
+    private final int nbrCages = 3; // Reduced for Prosit 7
 
     private Aquatic[] aquaticAnimals = new Aquatic[10];
     private int nbrAquaticAnimals = 0;
@@ -31,13 +31,22 @@ public class Zoo {
     public String getCity() { return city; }
     public void setCity(String city) { this.city = city; }
 
-    public boolean addAnimal(Animal animal) {
-        if (isZooFull()) return false;
-        for (int i = 0; i < nbrAnimals; i++) {
-            if (animals[i].getName().equals(animal.getName())) return false;
+    // Updated for Prosit 7
+    public void addAnimal(Animal animal) throws ZooFullException {
+        if (nbrAnimals >= nbrCages) {
+            throw new ZooFullException("The zoo is full! Cannot add more animals.");
         }
+
+        for (int i = 0; i < nbrAnimals; i++) {
+            if (animals[i].getName().equals(animal.getName())) {
+                System.out.println("Animal with name " + animal.getName() + " already exists!");
+                return;
+            }
+        }
+
         animals[nbrAnimals++] = animal;
-        return true;
+        System.out.println("✅ Animal added: " + animal.getName());
+        System.out.println("📊 Total animals: " + nbrAnimals);
     }
 
     public void displayZoo() {
@@ -112,5 +121,6 @@ public class Zoo {
         return "Zoo [name=" + name + ", city=" + city + ", nbrCages=" + nbrCages + ", nbrAnimals=" + nbrAnimals + "]";
     }
 }
+
 
 

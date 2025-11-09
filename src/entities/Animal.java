@@ -25,9 +25,18 @@ public class Animal {
     }
 
     public int getAge() { return age; }
+
+    // Updated for Prosit 7
     public void setAge(int age) {
-        if (age >= 0) this.age = age;
-        else this.age = 0;
+        try {
+            if (age < 0) {
+                throw new InvalidAgeException("Age cannot be negative for animal!");
+            }
+            this.age = age;
+        } catch (InvalidAgeException e) {
+            System.out.println("⚠️ " + e.getMessage());
+            this.age = 0; // default fallback
+        }
     }
 
     public boolean isMammal() { return isMammal; }
@@ -38,4 +47,5 @@ public class Animal {
         return "Animal [type=" + type + ", name=" + name + ", age=" + age + ", isMammal=" + isMammal + "]";
     }
 }
+
 

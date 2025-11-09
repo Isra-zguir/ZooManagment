@@ -4,32 +4,32 @@ import entities.*;
 
 public class ZooManagment {
     public static void main(String[] args) {
+        // Create animals
         Animal lion = new Animal("Lion", "Simba", 5, true);
         Animal tiger = new Animal("Tiger", "Shera", 7, true);
         Animal elephant = new Animal("Elephant", "Dumbo", 10, true);
+        Animal zebra = new Animal("Zebra", "Marty", 6, true);
 
+        // Test invalid age
+        Animal monkey = new Animal("Monkey", "Abu", -2, true);
+
+        // Create a zoo with only 3 cages
         Zoo myZoo = new Zoo("Belvidaire", "Tunis");
         myZoo.displayZoo();
 
-        myZoo.addAnimal(lion);
-        myZoo.addAnimal(tiger);
-        myZoo.addAnimal(elephant);
+        try {
+            myZoo.addAnimal(lion);
+            myZoo.addAnimal(tiger);
+            myZoo.addAnimal(elephant);
+            myZoo.addAnimal(zebra); // This will trigger ZooFullException
+        } catch (ZooFullException e) {
+            System.out.println("⚠️ Exception: " + e.getMessage());
+        }
+
         myZoo.displayAnimals();
-
-        Aquatic aquatic = new Dolphin("Fish", "Nemo", 2, false, "Ocean", 12.5f);
-        Dolphin dolphin = new Dolphin("Dolphin", "Flipper", 4, true, "Sea", 25.5f);
-        Penguin penguin = new Penguin("Penguin", "Pingu", 3, false, "Arctic", 15.2f);
-
-        myZoo.addAquaticAnimal((Aquatic) aquatic);
-        myZoo.addAquaticAnimal(dolphin);
-        myZoo.addAquaticAnimal(penguin);
-
-        myZoo.displayAquaticSwim();
-        myZoo.displayNumberOfAquaticsByType();
-
-        System.out.println("Max Penguin Swimming Depth: " + myZoo.maxPenguinSwimmingDepth());
     }
 }
+
 
 
 
