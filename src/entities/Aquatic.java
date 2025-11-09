@@ -1,6 +1,9 @@
 package entities;
 
-public abstract class Aquatic extends Animal {
+import enums.Food;
+import interfaces.Carnivore;
+
+public abstract class Aquatic extends Animal implements Carnivore<Food> {
     protected String habitat;
 
     public Aquatic() {}
@@ -28,6 +31,14 @@ public abstract class Aquatic extends Animal {
         return this.getName().equals(other.getName()) &&
                 this.getAge() == other.getAge() &&
                 this.habitat.equals(other.habitat);
+    }
+
+    @Override
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT || meat == Food.BOTH)
+            System.out.println(getName() + " is eating meat.");
+        else
+            System.out.println(getName() + " cannot eat plants.");
     }
 }
 

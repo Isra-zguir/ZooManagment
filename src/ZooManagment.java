@@ -1,34 +1,28 @@
 package main;
 
 import entities.*;
+import enums.Food;
 
 public class ZooManagment {
     public static void main(String[] args) {
-        // Create animals
-        Animal lion = new Animal("Lion", "Simba", 5, true);
-        Animal tiger = new Animal("Tiger", "Shera", 7, true);
-        Animal elephant = new Animal("Elephant", "Dumbo", 10, true);
-        Animal zebra = new Animal("Zebra", "Marty", 6, true);
+        Aquatic dolphin = new Dolphin("Mammal", "Dolly", 5, true, "Ocean", 25.5f);
+        Penguin penguin = new Penguin("Bird", "Pingu", 3, false, "Antarctica", 10.2f);
+        Terrestrial lion = new Terrestrial("Feline", "Simba", 7, true, 4);
 
-        // Test invalid age
-        Animal monkey = new Animal("Monkey", "Abu", -2, true);
 
-        // Create a zoo with only 3 cages
-        Zoo myZoo = new Zoo("Belvidaire", "Tunis");
-        myZoo.displayZoo();
+        dolphin.swim();
+        penguin.swim();
 
-        try {
-            myZoo.addAnimal(lion);
-            myZoo.addAnimal(tiger);
-            myZoo.addAnimal(elephant);
-            myZoo.addAnimal(zebra); // This will trigger ZooFullException
-        } catch (ZooFullException e) {
-            System.out.println("⚠️ Exception: " + e.getMessage());
-        }
 
-        myZoo.displayAnimals();
+        dolphin.eatMeat(Food.MEAT);
+        penguin.eatMeat(Food.PLANT); // should print cannot eat plants
+
+        lion.eatMeat(Food.MEAT);
+        lion.eatPlant(Food.PLANT);
+        lion.eatPlantAndMeet(Food.BOTH);
     }
 }
+
 
 
 
